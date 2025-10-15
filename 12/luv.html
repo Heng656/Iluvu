@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💌 My Love Letter</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      text-align: center;
+      background: url('https://images.unsplash.com/photo-1514995669114-7a32a6aa25a6?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+    }
+
+    .letter {
+      background: rgba(0,0,0,0.4);
+      padding: 30px 20px;
+      border-radius: 20px;
+      max-width: 90%;
+      animation: fadeIn 2s ease forwards;
+      opacity: 0;
+      box-shadow: 0 0 40px rgba(255, 0, 80, 0.6);
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 15px;
+      color: #ff4d6d;
+    }
+
+    p {
+      font-size: 1.1em;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .heart {
+      color: #ff4d6d;
+      animation: heartbeat 1s infinite;
+      display: inline-block;
+      margin-left: 5px;
+      text-shadow: 0 0 10px #ff4d6d;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25%, 75% { transform: scale(1.3); }
+      50% { transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* Floating hearts effect */
+    .floating-hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .floating-hearts div {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: #ff4d6d;
+      clip-path: polygon(50% 0%, 61% 10%, 70% 25%, 50% 100%, 30% 25%, 39% 10%);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0.5; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-50vh) scale(1); opacity: 0; }
+    }
+
+    /* Responsive */
+    @media screen and (max-width: 600px) {
+      h1 { font-size: 1.5em; }
+      p { font-size: 1em; }
+      .letter { padding: 25px 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="letter">
+    <h1>To My Love <span class="heart">❤️</span></h1>
+    <p>
+      
+    </p>
+    <p>
+     Oun ery nis jea ey muy del b tver derm3 oun. B jng brb oun tah b pin jea sl oun klg men ten.hx b kr min jng dol ngaii na muy del bat oun eng pi jivit b del.B songkem tah rls jg nis ng nv jg rhot hx puk yg ng sl knea kan tea klg tt rhot dol ngai 0 na oun smll. Muah muah oun sml iluv u sm oun sml💕💕
+    <p>
+      Forever and always,<br>
+      <strong>[Heng]</strong>
+    </p>
+  </div>
+
+  <div class="floating-hearts" id="hearts"></div>
+
+  <script>
+    const heartsContainer = document.getElementById('hearts');
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      const size = Math.random() * 20 + 10 + 'px';
+      heart.style.width = size;
+      heart.style.height = size;
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = Math.random() * 5 + 5 + 's';
+      heartsContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heartsContainer.removeChild(heart);
+      }, 10000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+</body>
+</html>
